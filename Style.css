@@ -1,0 +1,791 @@
+/* ==========================================================
+   LGU TOURISM PORTFOLIO - style.css (shared by all pages)
+   Mobile first: the base styles are for phones.
+   Bigger screens are added with min-width media queries.
+
+   CONTENTS
+   1. Variables (colors, spacing, fonts)
+   2. Basic / reset
+   3. Header and navigation (CSS-only hamburger)
+   4. Buttons
+   5. Hero (home)
+   6. Sections and titles
+   7. Destination cards
+   8. Information page
+   9. Call to action strip
+   10. Footer
+   11. Tablet and desktop
+   12. Short screens
+   13. Reduced motion
+   14. Print
+   ========================================================== */
+
+
+/* ===== 1. VARIABLES ===== */
+:root {
+  /* Colors: 60% green, 30% deep blue, 10% amber */
+  --green: #2D5A3D;       /* 60%: header text, hero, titles, footer */
+  --blue: #3D4A6B;        /* 30%: subtitles, labels, buttons, table header */
+  --amber: #C4883A;       /* 10%: small accents only */
+  --bg: #F7F5F0;         /* page background */
+  --white: #FFFFFF;      /* cards and tables */
+  --ink: #1F2A24;        /* text */
+  --line: #DDD9CE;       /* thin borders */
+
+  /* Spacing scale */
+  --space-1: 8px;
+  --space-2: 16px;
+  --space-3: 24px;
+  --space-4: 32px;
+  --space-5: 48px;
+  --space-6: 64px;
+  --font-heading: Georgia, "Times New Roman", serif;
+  --font-body: "Segoe UI", Arial, sans-serif;
+  --radius: 6px;
+  --max-width: 1100px;
+  --header-height: 72px;                       /* height of the white bar */
+  --header-total: calc(var(--header-height) + 3px);  /* plus the amber line */
+  --section-space: var(--space-5);              /* phone; bigger on desktop */
+}
+
+
+/* ===== 2. BASIC / RESET ===== */
+*,
+*::before,
+*::after {
+  box-sizing: border-box;
+}
+
+html {
+  scroll-behavior: smooth;
+  -webkit-text-size-adjust: 100%;   /* stops phones from resizing text */
+}
+
+body {
+  margin: 0;
+  font-family: var(--font-body);
+  font-size: 1rem;
+  line-height: 1.7;
+  color: var(--ink);
+  background-color: var(--bg);
+}
+
+h1,
+h2,
+h3,
+h4 {
+  line-height: 1.25;
+}
+
+h1,
+h2,
+h3 {
+  font-family: var(--font-heading);
+}
+
+img {
+  display: block;
+  max-width: 100%;
+  height: auto;
+  background-color: var(--line);   /* keeps its space if the image is missing */
+}
+
+ul {
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+a {
+  color: var(--blue);
+}
+
+/* The sticky header must not cover a heading after a jump link */
+section[id],
+article[id] {
+  scroll-margin-top: var(--header-total);
+}
+
+
+/* ===== 3. HEADER AND NAVIGATION ===== */
+.header {
+  position: sticky;
+  top: 0;
+  z-index: 10;
+  background-color: var(--white);
+  border-bottom: 3px solid var(--amber);
+}
+
+.header-inner {
+  display: flex;
+  flex-wrap: wrap;            /* on phones the menu drops under the logo */
+  align-items: center;
+  justify-content: space-between;
+  max-width: var(--max-width);
+  position: relative;         /* the hidden checkbox stays inside the header */
+  min-height: var(--header-height);
+  margin: 0 auto;
+  padding: 0 var(--space-3);
+}
+
+.logo {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  text-decoration: none;
+}
+
+.logo img {
+  width: 40px;
+  background-color: transparent;
+}
+
+.logo-text {
+  display: flex;
+  flex-direction: column;
+  line-height: 1.2;
+}
+
+.logo-title {
+  font-family: var(--font-heading);
+  font-size: 1.15rem;
+  font-weight: bold;
+  color: var(--green);
+}
+
+.logo-sub {
+  font-size: 0.8rem;
+  color: var(--blue);
+}
+
+/* Phone menu: hidden until the hamburger is tapped */
+.nav-links {
+  display: none;
+  flex-direction: column;
+  width: 100%;
+  padding-bottom: var(--space-1);
+}
+
+.nav-links a {
+  display: flex;
+  align-items: center;
+  min-height: 44px;               /* easy to tap */
+  font-weight: 600;
+  color: var(--green);
+  text-decoration: none;
+  border-bottom: 3px solid transparent;
+}
+
+.nav-links a:hover,
+.nav-links a[aria-current="page"] {
+  border-bottom-color: var(--amber);
+}
+
+/* The checkbox is invisible. The label (three lines) is what you tap. */
+.menu-toggle {
+  position: absolute;
+  opacity: 0;
+  pointer-events: none;
+}
+
+.hamburger {
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  gap: 5px;
+  width: 44px;
+  height: 44px;
+  padding: 0 9px;
+  cursor: pointer;
+}
+
+.hamburger span {
+  display: block;
+  height: 3px;
+  background-color: var(--green);
+  border-radius: 2px;
+}
+
+/* Checked = show the menu */
+.menu-toggle:checked ~ .nav-links {
+  display: flex;
+}
+
+
+/* ===== 4. BUTTONS ===== */
+.btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  min-height: 44px;
+  padding: 0 var(--space-3);
+  font-weight: bold;
+  text-decoration: none;
+  border: 2px solid transparent;
+  border-radius: var(--radius);
+  transition: background-color 0.25s ease, color 0.25s ease;
+}
+
+/* Main button inside cards */
+.btn-primary {
+  color: var(--white);
+  background-color: var(--blue);
+}
+
+.btn-primary:hover {
+  background-color: var(--green);
+}
+
+/* The one amber button (hero) */
+.btn-amber {
+  color: var(--ink);
+  background-color: var(--amber);
+}
+
+.btn-amber:hover {
+  background-color: var(--white);
+}
+
+.btn-outline {
+  color: var(--white);
+  border-color: var(--white);
+}
+
+.btn-outline:hover {
+  color: var(--green);
+  background-color: var(--white);
+}
+
+
+/* Keyboard users see a clear outline */
+a:focus-visible,
+.btn:focus-visible,
+.menu-toggle:focus-visible + .hamburger {
+  outline: 3px solid var(--amber);
+  outline-offset: 3px;
+}
+
+
+/* ===== 5. HERO (home) ===== */
+.hero {
+  display: flex;
+  align-items: center;
+  /* Fits exactly one screen: screen height minus the header */
+  height: calc(100vh - var(--header-total));
+  height: calc(100dvh - var(--header-total));
+  min-height: 440px;
+  padding: var(--space-3);
+  color: var(--white);
+
+  /* Green layer on the photo keeps the text easy to read.
+     The last color shows if samal.jpg is missing. */
+  background:
+    linear-gradient(90deg, rgba(45, 90, 61, 0.92), rgba(45, 90, 61, 0.6)),
+    url("images/samal.jpg") center / cover no-repeat,
+    var(--green);
+}
+
+.hero-content {
+  width: 100%;
+  max-width: var(--max-width);
+  margin: 0 auto;
+  padding-left: var(--space-3);
+  border-left: 6px solid var(--amber);
+  animation: fade-up 0.9s ease both;
+}
+
+.hero h1 {
+  max-width: 14em;
+  margin: 0 0 var(--space-1);
+  font-size: clamp(2rem, 6vw, 3.6rem);
+}
+
+.hero h2 {
+  margin: 0;
+  font-family: var(--font-body);
+  font-size: 1.1rem;
+  font-weight: normal;
+  text-transform: uppercase;
+  letter-spacing: 3px;
+}
+
+.hero p {
+  max-width: 600px;
+  margin: var(--space-3) 0 var(--space-4);
+  font-size: 1.1rem;
+  line-height: 1.8;
+}
+
+.hero-buttons {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--space-2);
+}
+
+@keyframes fade-up {
+  from {
+    opacity: 0;
+    transform: translateY(20px);
+  }
+
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+
+/* ===== 6. SECTIONS AND TITLES ===== */
+.section {
+  max-width: var(--max-width);
+  margin: 0 auto;
+  padding: var(--section-space) var(--space-3);
+}
+
+.section-head {
+  margin-bottom: var(--space-4);
+  text-align: center;
+}
+
+.section-title {
+  margin: 0;
+  font-size: clamp(1.6rem, 4vw, 2.1rem);
+  text-transform: uppercase;
+  letter-spacing: 2px;
+  color: var(--green);
+}
+
+.section-subtitle {
+  margin: var(--space-2) 0 0;
+  font-size: 1.1rem;
+  color: var(--blue);
+}
+
+
+/* ===== 7. DESTINATION CARDS ===== */
+.destination-grid {
+  display: grid;
+  grid-template-columns: 1fr;
+  gap: var(--space-4);
+}
+
+/* Flat white card with a thin border */
+.destination-card {
+  display: flex;
+  flex-direction: column;
+  overflow: hidden;
+  background-color: var(--white);
+  border: 1px solid var(--line);
+  border-radius: var(--radius);
+  transition: box-shadow 0.25s ease;
+}
+
+@media (hover: hover) {
+  .destination-card:hover {
+    box-shadow: 0 4px 12px rgba(31, 42, 36, 0.08);
+  }
+}
+
+.card-image {
+  position: relative;
+  margin: 0;
+}
+
+.card-image img {
+  width: 100%;
+  aspect-ratio: 16 / 10;     /* same shape for every image */
+  object-fit: cover;         /* crop instead of stretching */
+}
+
+.card-body {
+  display: flex;
+  flex: 1;
+  flex-direction: column;
+  align-items: flex-start;
+  padding: var(--space-3);
+}
+
+.card-title {
+  margin: 0 0 var(--space-1);
+  font-size: 1.4rem;
+  color: var(--green);
+}
+
+/* Small labels: Why it is famous, LGU role, Location */
+.card-body h4 {
+  margin: var(--space-2) 0 4px;
+  font-family: var(--font-body);
+  font-size: 0.85rem;
+  text-transform: uppercase;
+  letter-spacing: 1px;
+  color: var(--blue);
+}
+
+.card-body p {
+  margin: 0;
+}
+
+/* Location list: label on the left, detail on the right */
+.location {
+  display: grid;
+  grid-template-columns: 78px 1fr;
+  gap: 4px 10px;
+  margin: 0 0 var(--space-3);
+  font-size: 0.95rem;
+}
+
+.location dt {
+  font-weight: bold;
+  color: var(--green);
+}
+
+.location dd {
+  margin: 0;
+}
+
+/* Button stays at the bottom so all cards line up */
+.card-body .btn {
+  margin-top: auto;
+}
+
+
+/* ===== 8. INFORMATION PAGE ===== */
+.info-grid {
+  display: grid;
+  grid-template-columns: 1fr;
+  gap: var(--space-4);
+  align-items: start;
+}
+
+.info-card {
+  padding: var(--space-3);
+  background-color: var(--white);
+  border: 1px solid var(--line);
+  border-radius: var(--radius);
+}
+
+.info-card h2 {
+  margin: 0 0 var(--space-2);
+  font-size: 1.4rem;
+  color: var(--green);
+}
+
+.info-card p {
+  margin: 0;
+}
+
+.intro {
+  color: var(--blue);
+}
+
+/* "contain" shows the whole image without cropping */
+.info-image {
+  margin: var(--space-2) 0;
+}
+
+.info-image img {
+  width: 100%;
+  max-height: 560px;
+  object-fit: contain;
+  border: 1px solid var(--line);
+  border-radius: var(--radius);
+  background-color: var(--bg);
+}
+
+/* Closing sentence under the map */
+.note {
+  padding: var(--space-2);
+  background-color: var(--bg);
+  border-radius: var(--radius);
+}
+
+/* Hotline list: a simple table made of rows */
+.hotline-head,
+.hotline-list li {
+  display: grid;
+  grid-template-columns: 1fr auto;
+  column-gap: var(--space-2);
+  padding: 10px var(--space-2);
+}
+
+.hotline-head {
+  font-size: 0.85rem;
+  font-weight: bold;
+  text-transform: uppercase;
+  letter-spacing: 1px;
+  color: var(--white);
+  background-color: var(--blue);
+  border-radius: var(--radius) var(--radius) 0 0;
+}
+
+.hotline-head span:last-child {
+  text-align: right;
+}
+
+.hotline-list {
+  border: 1px solid var(--line);
+  border-top: 0;
+  border-radius: 0 0 var(--radius) var(--radius);
+}
+
+.hotline-list li:nth-child(even) {
+  background-color: var(--bg);
+}
+
+.hotline-list li + li {
+  border-top: 1px solid var(--line);
+}
+
+.hotline-list strong {
+  grid-column: 1;
+  grid-row: 1 / span 2;
+  color: var(--green);
+}
+
+.hotline-list a {
+  grid-column: 2;
+  padding: 4px 0;               /* bigger area to tap */
+  font-weight: bold;
+  text-align: right;
+}
+
+
+/* ===== 9. CALL TO ACTION STRIP ===== */
+.cta {
+  background-color: var(--white);
+  border-top: 1px solid var(--line);
+}
+
+.cta-inner {
+  display: flex;
+  flex-direction: column;       /* phone: text, then button */
+  align-items: flex-start;
+  gap: var(--space-2);
+  max-width: var(--max-width);
+  margin: 0 auto;
+  padding: var(--space-4) var(--space-3);
+}
+
+.cta h2 {
+  margin: 0 0 4px;
+  font-size: 1.4rem;
+  color: var(--green);
+}
+
+.cta p {
+  margin: 0;
+}
+
+
+/* ===== 10. FOOTER ===== */
+.site-footer {
+  color: var(--white);
+  background-color: var(--green);
+}
+
+.footer-inner {
+  display: grid;
+  grid-template-columns: 1fr;
+  gap: var(--space-4);
+  max-width: var(--max-width);
+  margin: 0 auto;
+  padding: var(--space-5) var(--space-3) var(--space-3);
+}
+
+.site-footer h2 {
+  display: inline-block;
+  margin: 0 0 var(--space-2);
+  padding-bottom: var(--space-1);
+  font-size: 1.1rem;
+  border-bottom: 2px solid var(--amber);
+}
+
+.site-footer p {
+  margin: 0 0 var(--space-1);
+}
+
+.site-footer li {
+  margin-bottom: var(--space-1);
+}
+
+.site-footer a {
+  color: var(--white);
+}
+
+.site-footer a:hover {
+  text-decoration: none;
+}
+
+.site-footer a:focus-visible {
+  outline-color: var(--white);
+}
+
+.back-to-top {
+  max-width: var(--max-width);
+  margin: 0 auto;
+  padding: var(--space-2) var(--space-3);
+  text-align: right;
+  border-top: 1px solid rgba(255, 255, 255, 0.25);
+}
+
+.back-to-top a {
+  display: inline-block;
+  padding: var(--space-1) 0;
+  font-weight: 600;
+  text-decoration: none;
+}
+
+.back-to-top a::before {
+  content: "\2191\00a0";   /* up arrow */
+}
+
+.back-to-top a:hover {
+  text-decoration: underline;
+}
+
+
+/* ===== 11. TABLET AND DESKTOP ===== */
+
+/* 701px and up: menu in one row, cards in 2 columns */
+@media (min-width: 701px) {
+  :root {
+    --section-space: var(--space-6);
+  }
+
+  .hamburger {
+    display: none;
+  }
+
+  .nav-links {
+    display: flex;
+    flex-direction: row;
+    gap: var(--space-4);
+    width: auto;
+    padding-bottom: 0;
+  }
+
+  .nav-links a {
+    min-height: var(--header-height);
+    border-top: 3px solid transparent;   /* keeps the text centered */
+  }
+
+  .destination-grid {
+    grid-template-columns: 1fr 1fr;
+  }
+
+  .cta-inner {
+    flex-direction: row;
+    align-items: center;
+    justify-content: space-between;
+  }
+}
+
+/* 901px and up: map and hotline side by side, footer in 3 columns */
+@media (min-width: 901px) {
+  .info-grid {
+    grid-template-columns: 1fr 1fr;
+  }
+
+  .footer-inner {
+    grid-template-columns: 1fr 1fr 1.6fr;
+  }
+}
+
+
+/* ===== 12. SHORT SCREENS ===== */
+/* Let the hero grow so the text is never cut */
+@media (max-height: 620px) {
+  .hero {
+    height: auto;
+    min-height: calc(100vh - var(--header-total));
+    min-height: calc(100dvh - var(--header-total));
+  }
+}
+
+
+/* ===== 13. REDUCED MOTION ===== */
+@media (prefers-reduced-motion: reduce) {
+  html {
+    scroll-behavior: auto;
+  }
+
+  .hero-content {
+    animation: none;
+  }
+
+  .btn,
+  .destination-card {
+    transition: none;
+  }
+}
+
+
+/* ===== 14. PRINT ===== */
+@media print {
+  .header,
+  .hero-buttons,
+  .cta,
+  .back-to-top {
+    display: none;
+  }
+
+  body {
+    background-color: var(--white);
+  }
+
+  .hero {
+    height: auto;
+    min-height: 0;
+    color: var(--ink);
+    background: none;
+  }
+
+  .hero-content {
+    border-left-color: var(--ink);
+    animation: none;
+  }
+
+  .destination-card,
+  .info-card {
+    break-inside: avoid;
+  }
+
+  .site-footer {
+    color: var(--ink);
+    background: none;
+    border-top: 1px solid var(--ink);
+  }
+
+  .site-footer a {
+    color: var(--ink);
+  }
+}
+
+/* ===== OBJECTIVES ===== */
+.objectives-list {
+  display: grid;
+  grid-template-columns: 1fr;
+  gap: var(--space-2);
+  counter-reset: objective;
+}
+
+.objectives-list li {
+  counter-increment: objective;
+  padding: var(--space-3);
+  background-color: var(--white);
+  border: 1px solid var(--line);
+  border-left: 6px solid var(--amber);
+  border-radius: var(--radius);
+}
+
+.objectives-list li::before {
+  content: counter(objective) ". ";
+  font-weight: bold;
+  color: var(--green);
+}
+
+@media (min-width: 701px) {
+  .objectives-list {
+    grid-template-columns: 1fr 1fr;
+  }
+}
